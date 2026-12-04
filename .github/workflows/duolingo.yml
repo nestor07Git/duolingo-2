@@ -8,7 +8,7 @@ on:
       lessons:
         description: 'Number of lessons to complete'
         required: false
-        default: 10
+        default: 20
         type: number
 
 jobs:
@@ -19,7 +19,7 @@ jobs:
       - run: bash lesson.sh
         env:
           DUOLINGO_JWT: ${{ secrets.DUOLINGO_JWT }}
-          LESSONS: ${{ inputs.lessons || 23 }}
+          LESSONS: ${{ inputs.lessons || 20 }}
   delete-old-runs:
     runs-on: ubuntu-slim
     permissions:
